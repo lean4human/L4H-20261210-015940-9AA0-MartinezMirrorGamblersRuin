@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a real number $p$ with $0<p<1$. For each integer $N\\ge 2$, consider a particle on the integer interval $\\{0,1,\\ldots,N\\}$, absorbed upon reaching $0$ or $N$.",
+      "id": "source-statement",
+      "lean_fragment": "∀ p : ℝ, 0 < p → p < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "From an interior point $x$, it moves to $x-1$ with probability $(1-p)/2$, to $x+1$ with probability $p$, or to $N-x$ by a mirror step with probability $(1-p)/2$.",
+      "id": "transition-model",
+      "lean_fragment": "f x = (1 - p) / 2 * f (x - 1) + p * f (x + 1) + (1 - p) / 2 * f (N - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The endpoint values are $f_N^{(p)}(0)=0$ and $f_N^{(p)}(N)=1$. The first-step recurrence for each integer $0<x<N$ is\n\n$$f_N^{(p)}(x)=\\frac{1-p}{2}f_N^{(p)}(x-1)+p f_N^{(p)}(x+1)+\\frac{1-p}{2}f_N^{(p)}(N-x).$$",
+      "id": "recurrence-and-boundaries",
+      "lean_fragment": "  f 0 = 0 ∧ f N = 1 ∧ ∀ x, 0 < x → x < N →\n    f x = (1 - p) / 2 * f (x - 1) + p * f (x + 1) + (1 - p) / 2 * f (N - x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite boundary problem determines the winning probability on $0,\\ldots,N$. In Lean, quantify over every real-valued family satisfying these boundary values and recurrence for all natural $N\\ge 2$. Values outside the interval are unrestricted, and the limit is taken along natural numbers $N\\to\\infty$ with $p$ fixed. Coincident destinations contribute the sum of their transition probabilities.",
+      "id": "winning-probability-family",
+      "lean_fragment": "  ∀ p : ℝ, 0 < p → p < 1 → ∀ f : ℕ → ℕ → ℝ,\n    (∀ N, 2 ≤ N → MartinezMirrorGamblersRuinTarget.IsWinProbability p N (f N)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{N\\to\\infty} f_N^{(p)}(1)=\\frac{\\sqrt{(p+1)(1-3p+4p^2)}-(1-2p)(p+1)}{2p(p+1)}.$$",
+      "id": "radical-value",
+      "lean_fragment": "noncomputable def MartinezMirrorGamblersRuinTarget.limitValue (p : ℝ) : ℝ :=\n  (Real.sqrt ((p + 1) * (1 - 3 * p + 4 * p ^ 2)) - (1 - 2 * p) * (p + 1)) / (2 * p * (p + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Martinez’s Conjecture 5.1 asserts that, starting at $x=1$, for every such $p$,\n\n$$\\lim_{N\\to\\infty} f_N^{(p)}(1)=\\frac{\\sqrt{(p+1)(1-3p+4p^2)}-(1-2p)(p+1)}{2p(p+1)}.$$",
+      "id": "limit-conclusion",
+      "lean_fragment": "Filter.Tendsto (fun N => f N 1) Filter.atTop (nhds (MartinezMirrorGamblersRuinTarget.limitValue p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01d8d6900db1b5bd1ec8bbd63d9697799c0f242b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement encodes the finite absorbing problem by its boundary values and first-step recurrence, then specifies the limit of the winning probability at $x=1$ as $N\\to\\infty$ through the natural numbers. The citation to the fixed TrureTuring result records the later formal proof.",
+      "credit": "Lucy Martinez is credited for Conjecture 5.1 in arXiv:2412.07667v1, §5, p.16. The source model is located in §4, p.11 and §4.1 equation (15). The later formal proof is credited to the fixed TrureTuring declaration at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "Martinez’s Conjecture 5.1 gives a radical for the limiting probability of winning from $x=1$ when the left and mirror transitions both have probability $(1-p)/2$ and the right transition has probability $p$. The Lean target records this limit for every real $0<p<1$.",
+      "statement": "Fix a real number $p$ with $0<p<1$. For each integer $N\\ge 2$, consider a particle on the integer interval $\\{0,1,\\ldots,N\\}$, absorbed upon reaching $0$ or $N$. From an interior point $x$, it moves to $x-1$ with probability $(1-p)/2$, to $x+1$ with probability $p$, or to $N-x$ by a mirror step with probability $(1-p)/2$. Let $f_N^{(p)}(x)$ denote its probability of reaching $N$ before $0$. Martinez’s Conjecture 5.1 asserts that, starting at $x=1$, for every such $p$,\n\n$$\\lim_{N\\to\\infty} f_N^{(p)}(1)=\\frac{\\sqrt{(p+1)(1-3p+4p^2)}-(1-2p)(p+1)}{2p(p+1)}.$$",
+      "title": "Martinez’s Conjecture 5.1 on the Mirror-Step Gambler’s Ruin Limit"
+    },
+    "zh": {
+      "contribution": "冻结题面用边界值和首次转移递推刻画有限区间上的吸收模型，断言从 $x=1$ 出发的获胜概率沿自然数 $N\\to\\infty$ 收敛到所给根式。引文记录 TrureTuring 在固定提交上的后续形式化证明。",
+      "credit": "猜想 5.1 的提出者是 Lucy Martinez，出处为 arXiv:2412.07667v1 第 5 节第 16 页。模型定义位于第 4 节第 11 页及第 4.1 节式 (15)。后续形式化证明归于固定提交 127a4c4469f9961df7d842b65d95551a569210a7 的 TrureTuring 声明。",
+      "motivation": "Martinez 的猜想 5.1 研究镜像步赌徒破产中从 $x=1$ 出发的获胜概率极限。向左和镜像转移的概率都为 $(1-p)/2$，向右的概率为 $p$。Lean 目标对每个实数 $0<p<1$ 断言原文给出的根式公式。",
+      "statement": "任取实数 $p$，满足 $0<p<1$。对每个整数 $N\\ge 2$，考虑整数区间 $\\{0,1,\\ldots,N\\}$ 上的粒子，粒子到达 $0$ 或 $N$ 时即停止。从内部位置 $x$ 出发，粒子以概率 $(1-p)/2$ 移至 $x-1$，以概率 $p$ 移至 $x+1$，或以概率 $(1-p)/2$ 经镜像步移至 $N-x$。记 $f_N^{(p)}(x)$ 为从 $x$ 出发先到达 $N$ 而非 $0$ 的概率。Martinez 的猜想 5.1 断言，对每个这样的 $p$，从 $x=1$ 出发时有\n\n$$\\lim_{N\\to\\infty} f_N^{(p)}(1)=\\frac{\\sqrt{(p+1)(1-3p+4p^2)}-(1-2p)(p+1)}{2p(p+1)}.$$",
+      "title": "Martinez 镜像步赌徒破产问题的极限猜想（猜想 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015940-9AA0-MartinezMirrorGamblersRuin",
+  "review_scope": {
+    "boundary_cases": "The endpoint equations give f 0=0 and f N=1. For N=2 the starting point 1 is interior and its mirror is itself. Coincident destinations contribute all their transition weights. The radical denominator is positive throughout 0<p<1.",
+    "correspondence": {
+      "conclusion": "The target concludes natural-number convergence of f N 1 to the displayed radical, matching the conjecture’s starting point x=1 and direction of the limit.",
+      "correspondence": "The recurrence takes the boundary convention and destinations from Section 4 and assigns the weights from Conjecture 5.1. In both decoded languages and Lean, the left and mirror weights equal (1-p)/2 and the right weight equals p.",
+      "definitions": "IsWinProbability is the finite boundary-and-recurrence predicate. The variable f denotes a family of such functions and limitValue defines the radical in the displayed limit.",
+      "hypotheses": "The target quantifies real p with 0<p<1, every natural N with 2≤N, and every real-valued family satisfying endpoint and interior recurrence conditions.",
+      "reviewer": "site-review-DWSiINf_s7z-5xf9vmjYBJBypsUcGouqNVY9ceH1bmo",
+      "scope": "The claim covers every real p in the open unit interval and the starting state x=1. The two general-probability formulas sought in the first paragraph of Section 5 are independent questions about finite-interval quantities.",
+      "source_statement": "The source is Conjecture 5.1 on printed and PDF page 16, with the absorbing model and first-step convention from Section 4 page 11 and equation (15)."
+    },
+    "dependencies": "The frozen target imports two Mathlib modules for its real arithmetic and limit vocabulary. The separate proposed proof imports the frozen Target and the fixed TrureTuring module at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "domains": "The parameter p and all function values are real. N and x are natural numbers. The finite interval is the integer set from zero through N, and Filter.atTop fixes the index for convergence.",
+    "nonvacuity": "For each 0<p<1 the upstream constants and finite_solution declarations provide a single pair of constants and a recurrence solution for all N≥2. The fixed harmonic_unique declaration identifies those values with every admissible family on each interval.",
+    "preparer": "site-publication-01d8d6900db1b5bd1ec8bbd63d9697799c0f242b",
+    "reviewer": "site-review-DWSiINf_s7z-5xf9vmjYBJBypsUcGouqNVY9ceH1bmo",
+    "source_sha256": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291",
+    "target_digest": "25cb2a23630483b482d76c4b9d8d2da1fcc1270044786e538eb80a76ea6b9953"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucy Martinez"
+    ],
+    "locator": "arXiv:2412.07667v1, §5, Future Work, Conjecture 5.1, printed and PDF p. 16. The defining absorption model is in §4, p. 11, opening paragraph and §4.1, equation (15). Conjecture 5.1 assigns p to the rightward step.",
+    "path": "README.md",
+    "prior_credit": "Lucy Martinez posed Conjecture 5.1 in the 10 December 2024 preprint. Section 4 gives formulas for equal left and right transition probabilities. TrureTuring proves the conjectured limit for equal left and mirror transition probabilities in D5.S3.Combinatorics.Probability.MartinezMirrorGamblersRuin.result at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "01d8d6900db1b5bd1ec8bbd63d9697799c0f242b",
+    "sha256": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291"
+  },
+  "source_digest": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291",
+  "sources": {
+    "README.md": {
+      "sha256": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Algebra.QuadraticDiscriminant\n\ndef MartinezMirrorGamblersRuinTarget.IsWinProbability (p : ℝ) (N : ℕ) (f : ℕ → ℝ) : Prop :=\n  f 0 = 0 ∧ f N = 1 ∧ ∀ x, 0 < x → x < N →\n    f x = (1 - p) / 2 * f (x - 1) + p * f (x + 1) + (1 - p) / 2 * f (N - x)\n\nnoncomputable def MartinezMirrorGamblersRuinTarget.limitValue (p : ℝ) : ℝ :=\n  (Real.sqrt ((p + 1) * (1 - 3 * p + 4 * p ^ 2)) - (1 - 2 * p) * (p + 1)) / (2 * p * (p + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℝ, 0 < p → p < 1 → ∀ f : ℕ → ℕ → ℝ,\n    (∀ N, 2 ≤ N → MartinezMirrorGamblersRuinTarget.IsWinProbability p N (f N)) →\n    Filter.Tendsto (fun N => f N 1) Filter.atTop (nhds (MartinezMirrorGamblersRuinTarget.limitValue p))\n",
+    "state": "preparing",
+    "target_digest": "25cb2a23630483b482d76c4b9d8d2da1fcc1270044786e538eb80a76ea6b9953"
+  },
+  "target_id": "proposition"
+}

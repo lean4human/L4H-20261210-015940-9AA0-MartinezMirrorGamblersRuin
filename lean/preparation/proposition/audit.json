@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For N≥2 the point 1 is strictly interior and the endpoints are distinct. The recurrence pertains to interior states only.",
+      "clause": "source-statement",
+      "conclusion": "The target’s universal convergence statement is the exact requested proposition for the winning probability from x=1.",
+      "definitions": "The interval, absorption at 0 or N, and f_N^(p) winning probability are represented by IsWinProbability and the family f N.",
+      "dependencies": "This clause is anchored to the frozen README and Target.lean, whose target digest is 25cb2a23630483b482d76c4b9d8d2da1fcc1270044786e538eb80a76ea6b9953.",
+      "hypotheses": "The endpoint boundary values and interior recurrence are supplied for every natural N≥2, with x constrained by 0<x<N.",
+      "nonvacuity": "The fixed constants and finite_solution declarations supply solutions for all N≥2 with the same parameter p, so the family premise admits a witness.",
+      "quantifiers": "The source ranges over probabilities in 0<p<1 and takes N through natural numbers. Lean uses a universally quantified real p and imposes 2≤N for each admissible member of the family.",
+      "scope_and_credit": "Lucy Martinez proposed Conjecture 5.1 in the 2024 preprint. The TrureTuring declaration is cited as a later formal solution to the same conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When destinations coincide, the request explicitly says their weights add, and the Lean right-hand side retains all three terms without dropping a coincident contribution.",
+      "clause": "transition-model",
+      "conclusion": "The recurrence consequently describes the winning probability associated with the exact mirror-step process in the source.",
+      "definitions": "The three destinations are x-1, x+1, and N-x, with probabilities (1-p)/2, p, and (1-p)/2 respectively.",
+      "dependencies": "Section 4 gives the destinations and equation (15) gives first-step conditioning. The transition sentence of Conjecture 5.1 gives the weights for this clause.",
+      "hypotheses": "The two strict inequalities on p make all three weights positive. Their sum is one for every real p in the specified interval.",
+      "nonvacuity": "The fixed declaration constructs the finite solution for the same positive weights and uses uniqueness, confirming the transition rule is mathematically active.",
+      "quantifiers": "The source applies the transition rule to every interior x for each fixed p and N, and Lean quantifies x under 0<x and x<N.",
+      "scope_and_credit": "Martinez’s Conjecture 5.1 sets the left and mirror weights equal on purpose. The full three-weight formula questions occur separately in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint values are fixed directly. The recurrence applies to strict interior states and the frozen assumptions leave values outside the interval unrestricted.",
+      "clause": "recurrence-and-boundaries",
+      "conclusion": "Together these equations determine the finite interval values used by the limit claim, matching the README’s finite boundary problem description.",
+      "definitions": "The equations f_N^(p)(0)=0 and f_N^(p)(N)=1 are the first two conjuncts of IsWinProbability, while f N is the N-indexed real function.",
+      "dependencies": "Section 4.1 equation (15) supplies the boundary and recurrence convention, using the transition probabilities of Conjecture 5.1 in this target. The bilingual display matches the Lean recurrence.",
+      "hypotheses": "The Lean equation uses the three coefficients and arguments verbatim, including the mirror argument N-x and natural subtraction under the interior inequalities.",
+      "nonvacuity": "The upstream finite_solution and harmonic_unique lemmas establish existence and uniqueness for the pinned coefficients before applying the limit proof.",
+      "quantifiers": "The recurrence is required for every natural x satisfying 0<x<N and for every N≥2 in the family premise, exactly as the source assumptions state.",
+      "scope_and_credit": "The recurrence uses Martinez’s absorbing model and the transition weights of Conjecture 5.1. The fixed TrureTuring declarations supply existence, uniqueness and convergence in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction agrees with integer subtraction for the interior destinations. Those destinations remain in the interval, and values for smaller N and out-of-range x play no role in the limit.",
+      "clause": "winning-probability-family",
+      "conclusion": "Each such family has the same values at state 1 throughout the tail N≥2, so the conclusion captures the convergence of the source probability.",
+      "definitions": "The family type ℕ → ℕ → ℝ first indexes the interval length and then the state. The value at a state inside the absorbing interval is the winning probability by uniqueness.",
+      "dependencies": "The finite boundary interpretation is backed by the fixed constants, finite_solution and harmonic_unique declarations, while the target records the recurrence and the family premise explicitly.",
+      "hypotheses": "All family members with N≥2 must satisfy the two endpoint conditions and the first-step recurrence at each strict interior position.",
+      "nonvacuity": "For any fixed p, constants supplies r and R independently of N and finite_solution gives a family satisfying the premise at all N≥2. The uniqueness declaration applies on the finite interval.",
+      "quantifiers": "For each fixed admissible real p, Lean ranges over all families indexed by natural N and asks that every member with N≥2 satisfy IsWinProbability.",
+      "scope_and_credit": "The family quantifier formalizes the winning probability used by Martinez. The fixed TrureTuring source supplies the finite existence and uniqueness results for that formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full open probability interval includes p=1/3, when all three step weights are equal. The radical and denominator are well-defined there.",
+      "clause": "radical-value",
+      "conclusion": "The Lean neighborhood uses limitValue p, exactly the fraction on the right-hand side of the paper and both language displays.",
+      "definitions": "Real.sqrt encloses (p+1)(1−3p+4p²). The numerator subtracts (1−2p)(p+1) outside the root and the denominator is 2p(p+1).",
+      "dependencies": "The sign, factors, and square root are pinned by the displayed equation of Conjecture 5.1 and by the definition of limitValue in the frozen target.",
+      "hypotheses": "The p bounds guarantee that the denominator is positive and the radicand is positive, since 1−3p+4p² equals 4(p−3/8)²+7/16.",
+      "nonvacuity": "For each admissible p the finite recurrence family exists and the stated real radical is defined by a positive radicand and denominator.",
+      "quantifiers": "The expression is defined as a function of a real p, and the claim uses it for every p satisfying both strict inequalities.",
+      "scope_and_credit": "The radical is the conjectured value credited to Lucy Martinez. The upstream proof uses this same expression in its limit identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive on 0<p<1. Every N≥2 has starting state 1 in the strict interior and forms the tail used for convergence.",
+      "clause": "limit-conclusion",
+      "conclusion": "The displayed bilingual limit formula and the Lean nhds target agree in numerator, denominator, square-root radicand, and direction of convergence.",
+      "definitions": "The radical is defined by limitValue and expands to sqrt((p+1)(1-3p+4p^2)) minus (1-2p)(p+1), over 2p(p+1).",
+      "dependencies": "The limit statement is Conjecture 5.1 on printed and PDF page 16. The corresponding proof declaration is result at revision 127a4c4469f9961df7d842b65d95551a569210a7, lines 322–336.",
+      "hypotheses": "The family premise supplies the endpoint and recurrence equations for all N≥2, and the start value is the fixed coordinate 1.",
+      "nonvacuity": "The fixed finite_solution yields an admissible family and harmonic_unique identifies its interval values with those of every family satisfying the premise.",
+      "quantifiers": "For each real p in the open unit interval, Lean quantifies over every admissible family, then uses Filter.Tendsto along natural N atTop.",
+      "scope_and_credit": "Lucy Martinez posed the asymptotic formula in Conjecture 5.1. The fixed TrureTuring result proves that complete limit statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c6b258a070134980bcaf38c88b7bb5f8992cc755424f10b754ba7486ec2d685",
+  "repository": "lean4human/L4H-20261210-015940-9AA0-MartinezMirrorGamblersRuin",
+  "reviewer_operation": "site-review-DWSiINf_s7z-5xf9vmjYBJBypsUcGouqNVY9ceH1bmo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5.1 on arXiv:2412.07667v1 page 16 supplies the starting point, transition weights, and displayed radical. The absorbing boundary convention and first-step definition come from the opening of Section 4 and Section 4.1 equation (15), with the weights reassigned as specified by the conjecture. The frozen README and both publication locales give the same statement and hypotheses. The clause anchors cover the parameter and state domains, transitions, boundary recurrence, family quantifier, radical, and natural-number convergence. The two general-probability formula questions in the first paragraph of Section 5 have independent scopes.",
+  "source_digest": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291",
+  "target_id": "proposition"
+}
