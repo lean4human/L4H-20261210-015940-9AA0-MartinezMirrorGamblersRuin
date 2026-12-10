@@ -24,6 +24,30 @@
           "value": "该极限刻画在向右移动的概率可能与向左、镜像转移的概率不同时，从一个单位资本出发的渐近获胜概率，并在整个参数区间给出闭式根式表达。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint equations give f 0=0 and f N=1. For N=2 the starting point 1 is interior and its mirror is itself. Coincident destinations contribute all their transition weights. The radical denominator is positive throughout 0<p<1.",
+        "correspondence": {
+          "conclusion": "The target concludes natural-number convergence of f N 1 to the displayed radical, matching the conjecture’s starting point x=1 and direction of the limit.",
+          "correspondence": "The recurrence takes the boundary convention and destinations from Section 4 and assigns the weights from Conjecture 5.1. In both decoded languages and Lean, the left and mirror weights equal (1-p)/2 and the right weight equals p.",
+          "definitions": "IsWinProbability is the finite boundary-and-recurrence predicate. The variable f denotes a family of such functions and limitValue defines the radical in the displayed limit.",
+          "hypotheses": "The target quantifies real p with 0<p<1, every natural N with 2≤N, and every real-valued family satisfying endpoint and interior recurrence conditions.",
+          "reviewer": "site-review-DWSiINf_s7z-5xf9vmjYBJBypsUcGouqNVY9ceH1bmo",
+          "scope": "The claim covers every real p in the open unit interval and the starting state x=1. The two general-probability formulas sought in the first paragraph of Section 5 are independent questions about finite-interval quantities.",
+          "source_statement": "The source is Conjecture 5.1 on printed and PDF page 16, with the absorbing model and first-step convention from Section 4 page 11 and equation (15)."
+        },
+        "dependencies": "The frozen target imports two Mathlib modules for its real arithmetic and limit vocabulary. The separate proposed proof imports the frozen Target and the fixed TrureTuring module at 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "domains": "The parameter p and all function values are real. N and x are natural numbers. The finite interval is the integer set from zero through N, and Filter.atTop fixes the index for convergence.",
+        "evidence": {
+          "audit_sha256": "c486c2ded1bfa70053221ee65b528cf9a82ae943a0a07a091cae8e507a41b291",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c6b258a070134980bcaf38c88b7bb5f8992cc755424f10b754ba7486ec2d685"
+        },
+        "nonvacuity": "For each 0<p<1 the upstream constants and finite_solution declarations provide a single pair of constants and a recurrence solution for all N≥2. The fixed harmonic_unique declaration identifies those values with every admissible family on each interval.",
+        "preparer": "site-publication-01d8d6900db1b5bd1ec8bbd63d9697799c0f242b",
+        "reviewer": "site-review-DWSiINf_s7z-5xf9vmjYBJBypsUcGouqNVY9ceH1bmo",
+        "source_sha256": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291",
+        "target_digest": "25cb2a23630483b482d76c4b9d8d2da1fcc1270044786e538eb80a76ea6b9953"
+      },
       "source": {
         "authors": [
           "Lucy Martinez"
@@ -34,7 +58,7 @@
         "revision": "01d8d6900db1b5bd1ec8bbd63d9697799c0f242b",
         "sha256": "2007c14141f93aaecc02f606e78287fed1054622930433bc7614e43ae6179291"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25cb2a23630483b482d76c4b9d8d2da1fcc1270044786e538eb80a76ea6b9953"
     }
   }
